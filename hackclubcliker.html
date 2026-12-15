@@ -1,0 +1,151 @@
+<head>
+    <title>Hackclub Clicker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" >
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Stardos+Stencil&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+<div style="position: absolute; display: flex; top: 100px; left: 50%; transform: translate(-50%); flex-direction: column; align-items: center; text-align: center;">
+    <div>
+    <p id="cash" style="font-family: 'Stardos Stencil', system-ui, serif; font-weight: bold; font-size: 50px; margin: 0;">0</p>
+    <p style="margin-bottom: 50px; margin-top: -25px; font-family: 'Stardos Stencil', system-ui, serif; font-weight: bold; font-size: 35px;">Pfps</p>
+    </div>
+    <image id="pfp" onclick="handleclick()" src="https://ca.slack-edge.com/E09V59WQY1E-U0AM9PJ36Q4-g8ea0041deda-512" style="border-radius: 10%; width: 150px; height: 150px;  border: solid 3px rgb(0, 0, 0); cursor: pointer;"></image>
+</div>
+
+<div style="overflow-y: auto; height: auto; width: fit-content; background-color: grey; display: flex; padding: 25px; flex-direction: column;">
+
+    <div style="display: flex; justify-content: center; background-color: darkgray; border-radius: 12px; border: outset 3px rgb(45, 42, 42); height: auto; align-items: center; padding: 5px; margin-bottom: 10px;">
+    <image style="height: 30px; width: 30px; border-radius: 5px;" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAMAAABF0y+mAAAAz1BMVEUMCxoNDBsWFB0AABgNDBoSEBwAABWtnkqyo00AABMcGh8eHCAUEhxxazj/7mgmIyI0LyYtKCQnHyIpJSMgHiBBOylUSy61slfZ12JcVzIAABlIQCs5MSf29YX//4///4rFwl9ANiiblEmoo1adlFCXi0j39pX//6f//6Lh33poXjXDs1H793D//5v//7T//77k34dyZC9PRy1+cjz//m3//4H//8bMwWellk01NDXR0ar//9H//8v//7WhoILCwqWtrJRYV03x7pdvbmLr1V/ZfGB4AAABaUlEQVR4Aa3R1WKDMAAFUGKVEAbBKlg9VLG51v7/m5a6vm0X58Sj/HPA/b8y8g7RHcJEBoNSuVK9FkwgVVXKCNIezlECkaQb3LRUhqtldG5SbMtw3Fq9wSlpeujMmGpx33O1IIxavgV1r7mnUhUQytudbq8/ECIeum04wgDvrDOuMtuYRFMxmyXJLM3ywoFkh0h7LJq68zSV8vz8nIj0peD6QauvI9Vwh3Hy9v7x8fmZfE2jjkUJ2HfatP28L5Lvn5/5z+LzS4R1Sz2ggonuZcvk82M1f/9+/orDQk5nPyKEoeX1xNfz56ZZWbHXtuAOS30NMe4F4ms3oFl35B0rViuTUTuvbGcifRZnuUEZ3qLUUpOpxSQK09dYiDjIDftoMpjZ3NHcxqg7nYb9tg7ByRRAoG1xw3e87lPX5/s5npRBSqnOuetzleHbnSaEUVt3GMEnPO0bkAWwgUrK/QAMmut19a7tZ6b8Pb8nmCdG5X/mEgAAAABJRU5ErkJggg=="></image>
+    <p style="font-size: 30px; margin: 0; margin-left: 10px;">Stardance:<span style="opacity: 0;">0</span></p>
+    <p id="stardanceCounter" style="font-size: 30px; margin: 0;">0</p>
+    </div>
+
+    <div style="display: flex; justify-content: center; background-color: darkgray; border-radius: 12px; border: outset 3px rgb(45, 42, 42); height: auto; align-items: center; padding: 5px; margin-bottom: 10px;">
+    <image style="height: 30px; width: 30px;"  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAgCAMAAAAynjhNAAAAgVBMVEVHcEz////////////////+/v77+vv////////////////////GxMe1tLdIRlAAAAn////j4uOSj5U8PE4uMUwDAiASES3////9/f14dYFiW1seHzolKEMpL1AhKk+HdURzZ0agije1nT/GqjfbuzsRIlEBFVChn6X/4j771zyEg4qOO6VHAAAAKHRSTlMAFGSJvv7gOgclds/5/P//U/j//////57u///////////////////+XA4wdwAAAeRJREFUeAFVkAeWwjAMBUkl1Q6xZYJbKtnA/Q+4brRP1zw0kk7fiaIoTpI0y/LzT72IojKOq7Su86ZtEW5rxx06d12SpvmlaXpCAWMMDF+qQMvr0DTNjRNXZ0JKRSVuk8LjuqEWABOGSK214kjCLS89zgQIqcx/lKKIj+M0L5MUeIgDBkGpIhyRcV7XdTYhVOAmdM8Io3retnmc520xeJwIldCnkcN5D+q+rNs8LfNIECLKRAs6+NWSBks1Igv2XasQYVZz3ePcyE1Z6/u8kheX8Hd1uKwRcxWKjmN6Yc147VaLUiN3MXjZNdUOSxg6d9PKym3u2/GYH6GDhNZ37wYsqMPLYbPePX6mkZdz5rCeTXfTYferkeH8I9fTcSD7eq0W5Jcg12Z0chxjkDdefh4oe802749jcXINtzry3Z/wmm3bt4CVeK12bXGYzeDRnc53jx3uXnI6EaXvn7umkZdLFm5pTx+4Fig/f+QulE/LSlSQX5IfudJ8mecFeazhrz7ZxC/5C1MTI6eZw+UgGH3hiUsphWAAwBwuotrLKZUMmAkA5ZxD75sXSYuFlMIS8w7o9uw5ocKNZlINGAC7MCEklRI92yZLzx6XdQuC9G1jk9c2aRXH5SmkG7IsG66JTRe5uPo/WBRJVJUObvIAAAAASUVORK5CYII="></image>
+    <p style="font-size: 30px; margin: 0; margin-left: 10px;">Embassy:<span style="opacity: 0;">0</span></p>
+    <p id="embassyCounter" style="font-size: 30px; margin: 0;">0</p>
+    </div>
+
+    <div style="display: flex; justify-content: center; background-color: darkgrey; border-radius: 12px; border: outset 3px rgb(45, 42, 42); height: auto; align-items: center; padding: 5px; margin-bottom: 10px;">
+    <image style="height: 30px; width: 75px;"src="https://terra.hackclub.com/assets/loginscreen/terra-logo-with-banner-q80.webp"></image>
+    <p style="font-size: 30px; margin: 0; margin-left: 10px;">Terra:<span style="opacity: 0;">0</span></p>
+    <p id="terraCounter" style="font-size: 30px; margin: 0;">0</p>
+    </div>
+
+    <div style="display: flex; justify-content: center; background-color: darkgrey; border-radius: 12px; border: outset 3px rgb(45, 42, 42); height: auto; align-items: center; padding: 5px; margin-bottom: 10px;">
+    <image style="height: 30px; width: 30px; border-radius: 5px;"  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAMAAABF0y+mAAAAZlBMVEUKCgwAAAAFBQhNTEvi39ry7+ns6eTv7ObW087o5d+cmpawran7+PJtbGr8+fMSEhMAAATHxcB5eHWDgn8tLCwfHh9APz9cWlnAvbm5t7OOjYlGRUR1c3HHxMD///mpp6NhYF6Zl5TmzV4RAAAAu0lEQVR4Aa3SRYLEIBRFUS4OTf9y9/0vsl2RUdWL5yS4ekT4iW7NWOdDiMlmaJWnEoFnSZNpqzOZoxQLmdGikyVKaYqsprWtxfP5UdlQ40K27+90F3ey5/16kKJ0jUnMB+YSqWy6Esf7FSemRo4fPYDTed/0hEuJwDK+d7bB6CTNrM2T1jSlLPUEmKomXCWiteqGm1xQgzCT4xidrEbIQdL4x73sxriTBQOCUBage7aOLniXoupquybvyytjuAc3Kbe9aQAAAABJRU5ErkJggg=="></image>
+    <p style="font-size: 30px; margin: 0; margin-left: 10px;">Phantom:<span style="opacity: 0;">0</span></p>
+    <p id="phantomCounter" style="font-size: 30px; margin: 0;">0</p>
+    </div>
+
+    <div style="display: flex; justify-content: center; background-color: darkgrey; border-radius: 12px; border: outset 3px rgb(45, 42, 42); height: auto; align-items: center; padding: 5px; margin-bottom: 10px;">
+    <image style="height: 30px; width: 30px; border-radius: 5px;"   src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAARVBMVEVHcEwAAAAAAAAAAAAmHgc9MQoAAACnhh3dsyf7yiz/zS1QQA3VrCXzwyvtvyoAAAC7lyEAAABdSxDsvipIOw2NcxkfGQaeEMo7AAAAEHRSTlMAS5vQ8f8T///////////rF0bLJAAAARlJREFUeAFskAeChDAIRZ1YEjBgCM7e/6hL7Lj77b5P7R76hH4Yx6EPn+4fTWGMCdAEKY5hevMwZyQ+RJjn4MOXguyEZZkeXCqqNyhWmW4usoI6DqvI5Vjq5XC8Lkd/BdfD4fiKJWwFZlRwjusT51Yk5Mcvx5lzSzGi++nMONp+I7kwl4zipwuJySzEBzg5UQLmFLoeQL5EEmlDtR682DMz9N2AIBHsoj35kZ8sqkbCwXoEqTGagRVq49U4FwEFUhw3Q5M3UBRkE457CcR3iSxKyorD1mT82yTIGKWCNRkSzYXsQjcma/35gqbQFgXEDPheFCBpW5R1qb/DE9QEI4tgdBNKMISSHMFESzDZE844hLMe4cxLMPsDABihLCgt23cuAAAAAElFTkSuQmCC"></image>
+    <p style="font-size: 30px; margin: 0; margin-left: 10px;">Crossroads:<span style="opacity: 0;">0</span></p>
+    <p id="crossroadsCounter" style="font-size: 30px; margin: 0;">0</p>
+    </div>
+
+
+
+
+</div>
+
+
+<script>
+
+let cashPerClick = 1;
+let cash = 15;
+let totalClicks = 0;
+let currentPfp = 0;
+let currentPfpCounter = 0;
+let pfps = {     
+
+    1:"https://ca.slack-edge.com/E09V59WQY1E-U072TKH8KR9-g353554fcba9-512", //Hot-pink
+    2: "https://ca.slack-edge.com/E09V59WQY1E-U0C1E4HJ9RU-g1ccb5e5c85e-512", //dark-orange
+    3:"https://ca.slack-edge.com/E09V59WQY1E-U0CR3U1LH3P-g403dec92d7e-512", //light-orange
+    4:"https://ca.slack-edge.com/E09V59WQY1E-U0AM9PJ36Q4-g8ea0041deda-512", //yellow
+    5:"https://ca.slack-edge.com/E09V59WQY1E-U0AM6GUQ1FG-gf42ef5b7221-512", //purple
+    6:"https://ca.slack-edge.com/E09V59WQY1E-U0ANFHG55JP-g4f6347c68dd-512", //blue
+    7:"https://ca.slack-edge.com/E09V59WQY1E-U0CKMF4HCP7-g9beac51a237-512", //light-blue
+    8:"https://ca.slack-edge.com/E09V59WQY1E-U0CGY00F7LH-g1ea669b5263-512", //teal
+    9:"https://ca.slack-edge.com/E09V59WQY1E-U0AM5JFL02E-g3a4069845ec-512", //green
+    10:"https://ca.slack-edge.com/E09V59WQY1E-U0BAS6612MU-gf648ab0a83a-512", //black
+
+}
+
+let hackclubsOwned = {
+
+    1: 5, //Stardance
+    2: 3, //Embassy
+    3: 2, //Terra
+    4: 1, //Phantom
+    5: 7, //Crossroads
+
+
+
+
+
+
+
+}
+
+let counterIds = {
+
+    1: "stardanceCounter", //Stardance
+    2: "embassyCounter", //Embassy
+    3: "terraCounter", //Terra
+    4: "phantomCounter", //Phantom
+    5: "crossroadsCounter" //Crossroads
+
+
+
+}
+
+
+function updateHackclubsOwned() {
+
+    currentPfpCounter = 1;
+    for (let i = 0; i < 5; i++) {
+        
+    let counternext = document.getElementById(counterIds[currentPfpCounter]);
+    counternext.textContent = hackclubsOwned[currentPfpCounter];
+    currentPfpCounter += 1;
+
+    }
+
+
+    
+}
+
+function handleclick() {
+
+    cash += cashPerClick;
+    totalClicks += 1;
+    currentPfp = Math.floor(Math.random() * 10) + 1;
+
+
+    let currentpfp = document.getElementById('pfp');
+    currentpfp.src = pfps[currentPfp];
+
+
+
+}
+
+function updateCash() {
+
+    let cashDisplayer = document.getElementById('cash');
+    cashDisplayer.textContent = cash;
+
+}
+
+setInterval(updateCash, 10);
+setInterval(updateHackclubsOwned, 1);
+
+
+
+
+
+</script>
+</body>
